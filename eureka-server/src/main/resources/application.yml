@@ -1,0 +1,60 @@
+# ── Default profile (local dev, running the JAR directly) ─────────────────────
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server   # The name this service registers under
+
+eureka:
+  instance:
+    hostname: localhost
+
+  client:
+    # ── These two lines are the most important config for a Eureka SERVER ──
+    #
+    # By default, every Eureka app also tries to register itself AS A CLIENT
+    # with another Eureka server, and fetch the registry from it.
+    # That makes sense for microservices, but not for the registry itself.
+    # We tell it: "you ARE the registry, don't try to register with yourself."
+    register-with-eureka: false
+    fetch-registry: false
+
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+
+  server:
+    # In production you'd run multiple Eureka instances for HA.
+    # For our single-node setup, suppress the "no peer" warning that would
+    # otherwise spam the logs.
+    enable-self-preservation: false
+    wait-time-in-ms-when-sync-empty: 0
+
+# Expose the /actuator/health endpoint (used by Docker Compose healthcheck)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-details: always
+
+---
+# ── Docker profile (activated by SPRING_PROFILES_ACTIVE=docker in compose) ────
+#
+# The only difference from the default profile: hostname changes from
+# "localhost" to "eureka-server" so other containers can reach it by
+# the Docker Compose service name.
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+eureka:
+  instance:
+    hostname: eureka-server
+
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/

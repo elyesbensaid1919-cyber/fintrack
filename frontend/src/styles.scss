@@ -1,0 +1,39 @@
+// ── Angular Material theme ─────────────────────────────────────────────────────
+@use '@angular/material' as mat;
+
+// Define the custom palette using Angular Material's colour system
+$primary-palette: mat.define-palette(mat.$blue-palette, 800);
+$accent-palette:  mat.define-palette(mat.$light-blue-palette, 400);
+$warn-palette:    mat.define-palette(mat.$red-palette);
+
+$theme: mat.define-light-theme((
+  color: (
+    primary: $primary-palette,
+    accent:  $accent-palette,
+    warn:    $warn-palette
+  ),
+  typography: mat.define-typography-config(),
+  density: 0
+));
+
+@include mat.all-component-themes($theme);
+
+// ── Global resets ──────────────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: #f5f7fa;
+}
+
+// ── Utility classes ────────────────────────────────────────────────────────────
+.text-center { text-align: center; }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+
+// ── Angular Material card elevation tweak ─────────────────────────────────────
+mat-card {
+  border-radius: 12px !important;
+}

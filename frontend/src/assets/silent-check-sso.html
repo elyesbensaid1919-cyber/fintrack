@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <!--
+    Keycloak silent SSO check page.
+    Keycloak-js loads this page in a hidden iframe to silently check
+    whether the user's session is still active without a visible redirect.
+    It MUST be served at exactly the URL configured in keycloak.init():
+      silentCheckSsoRedirectUri: window.location.origin + '/assets/silent-check-sso.html'
+  -->
+  <script>parent.postMessage(location.href, location.origin)</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+﻿target/
+*.class
+*.jar
+!app.jar
+.mvn/
+.idea/
+*.iml
+*.md
+.git/
+.gitignore
